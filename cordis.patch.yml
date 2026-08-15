@@ -1,0 +1,20 @@
+# dsh-memory bundle patch: long-term memory for DeepSeek Harness agents.
+#
+# Mounts the memory plugin over any base profile. Persists preferences, project
+# facts, session summaries and knowledge entries under $DSH_HOME/memory/ and
+# injects a budgeted memory block at the start of every session.
+#
+# Configuration (via the profile's cordis.patch.yml or --patch overlays):
+#   - id: memory
+#     config:
+#       enabled: true
+#       root: ~/.dsh/memory    # optional; defaults to $DSH_HOME/memory
+#       maxBytes: 4000         # injection budget (UTF-8 bytes)
+#       maxEntryBytes: 512     # per-entry content cap in the injection
+#       injectOnStart: true    # inject memory at session start
+#       searchLimit: 20        # memory_search default result cap
+
+- insert:
+    - id: memory
+      name: 'dsh-memory'
+      inject: [tools]
